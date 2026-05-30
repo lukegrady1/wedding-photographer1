@@ -1,0 +1,14 @@
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/lib/site-config";
+
+export default function robots(): MetadataRoute.Robots {
+  const base = siteConfig.primaryDomain.replace(/\/$/, "");
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/privacy"],
+    },
+    sitemap: `${base}/sitemap.xml`,
+  };
+}
